@@ -90,6 +90,7 @@
   }
 
   var DEFAULT_SETTINGS = {
+    theme: "dark",
     aqiScale: "us",
     ttsEnabled: false,
     speechRate: 0.95,

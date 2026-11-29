@@ -20,6 +20,7 @@ Opening `index.html` directly with `file://` also works, except for the service 
 | `assets/css/style.css` | Design tokens, aurora background, top bar, bottom navigation |
 | `assets/css/components.css` | Cards, chips, gauges, lists, chat, forms, modals |
 | `assets/css/responsive.css` | Phone, tablet, desktop, landscape, reduced-motion and print rules |
+| `assets/css/theme.css` | Light theme overrides; dark is the default. Toggle in the top bar or Settings → Appearance |
 | `assets/js/storage.js` | Defensive `localStorage` wrapper (settings, profiles, saved places, history) |
 | `assets/js/api.js` | Open-Meteo air quality, weather and geocoding; validation and time-zone conversion |
 | `assets/js/engine.js` | Direct ports of the six Kotlin domain engines |

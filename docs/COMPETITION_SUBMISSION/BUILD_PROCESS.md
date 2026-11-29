@@ -47,7 +47,7 @@ Built eight fragments with eight ViewModels and nine adapters: dashboard, explor
 
 ## Phase 6 — APKs and signing
 
-- `assembleDebug` produced `app-debug.apk` (19,466,618 bytes).
+- `assembleDebug` produced `app-debug.apk` (19,466,668 bytes).
 - Created a release keystore **outside** the project and passed credentials only through `AERONEX_*` environment variables. `assembleRelease` produced a signed `app-release.apk` (16,110,134 bytes).
 - Verified with `apksigner verify --print-certs`: DN `CN=OmniIntell Labs, OU=AERONEX, …`, SHA-256 certificate digest `320d9f3a739fc0441a38d568b1c27d02e9dd23ef8baf8c4cbf5297b66c5c97d3`.
 - Copied both APKs to `02_ANDROID_APP/APK/` and confirmed their SHA-256 hashes match the Gradle outputs.
@@ -63,13 +63,13 @@ Built eight fragments with eight ViewModels and nine adapters: dashboard, explor
 
 ## Phase 8 — Web verification and bug fixes
 
-A linkedom-based headless harness with mocked Open-Meteo responses was built outside the deliverable. It grew to 61 assertions and found three genuine defects:
+A linkedom-based headless harness with mocked Open-Meteo responses was built outside the deliverable. It grew to 66 assertions and found three genuine defects:
 
 1. `engine.js` was absent from `index.html` — the app would have been blank.
 2. `planner.js` shadowed the global `window` with a loop variable named `window`, breaking the window cards.
 3. `Number(null)` converted missing provider values to zero in all three sanitizers and in geocoding/weather mapping — a direct violation of the product's central rule.
 
-A fourth issue — the canvas selection overlay clearing the chart on hover — was found by inspection and fixed with a non-clearing overlay context. After the fixes, all 61 assertions pass, including offline fallback, partial null data, empty payload handling, modals, forms, comparison and CSV export.
+A fourth issue — the canvas selection overlay clearing the chart on hover — was found by inspection and fixed with a non-clearing overlay context. After the fixes, all 66 assertions pass, including offline fallback, partial null data, empty payload handling, modals, forms, comparison and CSV export.
 
 ## Phase 9 — Documentation and report
 
@@ -82,7 +82,7 @@ Wrote the full documentation set (architecture with Mermaid diagrams, AQI method
 | Debug APK | Built, hash recorded |
 | Release APK | Built and signed, signature verified |
 | Unit tests | 41/41 pass |
-| Web scripts | Syntax-clean, 61/61 headless assertions pass |
+| Web scripts | Syntax-clean, 66/66 headless assertions pass |
 | Web deployment | Locally validated; InfinityFree not available |
 | Device runtime | Not tested — no device attached |
 

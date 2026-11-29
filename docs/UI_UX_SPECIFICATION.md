@@ -72,6 +72,12 @@ Today/Tomorrow segmented control; each window card shows a time headline, band l
 
 Range chips (24 h / 3 d / 7 d / 30 d), pollutant chips, a stored-value trend chart, plain-language trend statements, observations, coverage note, saved items, CSV export and delete-history. Empty states say "Open Home while online to start building history" rather than showing a fake flat line.
 
+## 7b. Dark / light theme
+
+The web client supports a user-selectable **dark (default)** and **light** theme. A sun/moon button in the top bar toggles it; Settings → Appearance offers the same two radios. The choice is stored in `localStorage` (`aeronex.v1.settings.theme`). `theme.css` overrides the dark glass tokens with daylight surfaces, text colours and aurora washes, and `charts.js` reads the active theme to redraw gauge tracks, ticks, grid lines and labels with readable contrast.
+
+Elements with the HTML `hidden` attribute are forced to `display:none !important`. Without this rule, author styles such as `.banner { display:flex }` outrank the browser's built-in `[hidden]` rule and hidden banners remain visible (they looked like permanent errors before this fix).
+
 ## 8. Accessibility and resilience
 
 - Semantic labels on icon-only buttons, `aria-live` on chat and toast, focusable list items, visible focus rings.

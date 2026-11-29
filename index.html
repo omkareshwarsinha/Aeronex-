@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="assets/css/style.css" />
 <link rel="stylesheet" href="assets/css/components.css" />
 <link rel="stylesheet" href="assets/css/responsive.css" />
+<link rel="stylesheet" href="assets/css/theme.css" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -41,6 +42,8 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
   <symbol id="i-warning" viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5 1.2 2.6L15 2l-.4 2.9L18 4l-1 2.7 2.9.3-2 2.1 2 2.1-2.9.3L18 14l-2.4-.9L16 16l-1.8-2.6L12 19l-1.2-2.6L9 19l-.4-2.9L6 18l1-2.7-2.9-.3 2-2.1-2-2.1L6 10.7 3.6 10l2.4-.9L5 6.5l2.5.6L9 4.6l1.8 2.6L12 2zm0 7a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12.3 2a10 10 0 1 0 9.7 12.3A8 8 0 0 1 12.3 2z"/></symbol>
 </svg>
 
 <header class="topbar">
@@ -52,6 +55,9 @@
     <button class="chip location-chip" id="topLocation" type="button" aria-label="Change location">
       <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
       <span id="topLocationLabel">Choose location</span>
+    </button>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light theme" title="Dark / light theme">
+      <svg class="icon" aria-hidden="true"><use href="#i-sun" id="themeToggleIcon"></use></svg>
     </button>
     <button class="icon-btn" id="topFamily" type="button" aria-label="Family profiles">
       <svg class="icon" aria-hidden="true"><use href="#i-family"></use></svg>
@@ -361,6 +367,11 @@
         <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
       </button>
     </div>
+
+    <h3>Appearance</h3>
+    <p class="muted small">Choose a theme for this device. You can also tap the sun/moon button in the top bar.</p>
+    <label class="radio-row"><input type="radio" name="theme" value="dark" checked /> Dark (default)</label>
+    <label class="radio-row"><input type="radio" name="theme" value="light" /> Light</label>
 
     <h3>AQI scale</h3>
     <p class="muted small">AERONEX shows the index supplied by the provider and labels the scale. CPCB is unavailable because NH₃ is not provided by Open-Meteo.</p>

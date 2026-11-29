@@ -89,7 +89,7 @@ Result (last run, 2026-11-28): `tests=41 failures=0 errors=0 skipped=0`, BUILD S
 
 Hashes and sizes are in `FINAL_BUILD_REPORT.md`.
 
-## 3. Web harness (61 assertions, all passing)
+## 3. Web harness (66 assertions, all passing)
 
 Because no desktop browser or Android device was attached, the web client was exercised headlessly with **linkedom** as the DOM, a mocked `fetch` returning realistic Open-Meteo payloads, and stubs for canvas, dialogs, storage, timers and speech. The harness lives at `$TMP/opencode/aeronex-test/harness.js` and is not shipped in the deliverable.
 
@@ -115,6 +115,8 @@ Because no desktop browser or Android device was attached, the web client was ex
 | No-script fallback | `<noscript>` message present for browsers with JavaScript disabled |
 | Air Quality API request | No `daily` parameter is sent (that endpoint has no daily variables and returns HTTP 400); `us_aqi` is requested |
 | Derived outlook | Five-day cards are built from validated hourly values and marked `derivedFromHourly` |
+| Theme toggle | Default dark; top-bar button switches to light and back, persists choice, swaps sun/moon icon; canvas palettes redraw |
+| Hidden elements | Global `[hidden] { display:none !important }` prevents CSS `display:flex` from keeping banners visible |
 
 The harness caught and led to fixes for three real defects: `engine.js` missing from the script list, `window` shadowed by a planner loop variable, and `Number(null)` converting missing provider values to zero. A canvas hover bug that cleared the trend chart was also found and fixed.
 

@@ -501,10 +501,39 @@
     }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
   }
 
+  /* ---------- theme ---------- */
+
+  function applyTheme(theme) {
+    var value = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", value);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", value === "light" ? "#f7fbff" : "#050A12");
+    var use = el("themeToggleIcon");
+    if (use) use.setAttribute("href", value === "light" ? "#i-moon" : "#i-sun");
+    var toggle = el("themeToggle");
+    if (toggle) {
+      toggle.setAttribute("aria-label", value === "light" ? "Switch to dark theme" : "Switch to light theme");
+    }
+    document.querySelectorAll('input[name="theme"]').forEach(function (input) {
+      input.checked = input.value === value;
+    });
+    if (window.Aeronex.charts && typeof window.Aeronex.charts.refreshTheme === "function") {
+      window.Aeronex.charts.refreshTheme();
+    }
+  }
+
+  function setTheme(value, announce) {
+    var next = value === "light" ? "light" : "dark";
+    state.settings = window.Aeronex.storage.saveSettings({ theme: next });
+    applyTheme(next);
+    if (announce) toast(next === "light" ? "Light theme enabled." : "Dark theme enabled.");
+  }
+
   /* ---------- settings ---------- */
 
   function applySettingsToUi() {
     var settings = state.settings;
+    applyTheme(settings.theme);
     document.querySelectorAll('input[name="aqiScale"]').forEach(function (input) {
       input.checked = input.value === settings.aqiScale;
     });
@@ -521,6 +550,12 @@
   }
 
   function wireSettings() {
+    document.querySelectorAll('input[name="theme"]').forEach(function (input) {
+      input.addEventListener("change", function () {
+        if (input.checked) setTheme(input.value, true);
+      });
+    });
+
     document.querySelectorAll('input[name="aqiScale"]').forEach(function (input) {
       input.addEventListener("change", function () {
         if (!input.checked) return;
@@ -926,6 +961,13 @@
       retryButton.addEventListener("click", function () {
         if (state.location) load(state.location, { showSpinner: true });
         else refresh();
+      });
+    }
+
+    var themeToggle = el("themeToggle");
+    if (themeToggle) {
+      themeToggle.addEventListener("click", function () {
+        setTheme(state.settings.theme === "light" ? "dark" : "light", true);
       });
     }
 

@@ -47,6 +47,11 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+/* Author display rules (e.g. .banner { display:flex }) outrank the UA stylesheet's
+   [hidden] rule. Without this, "hidden" banners stayed visible and looked like
+   permanent errors. */
+[hidden] { display: none !important; }
+
 html { color-scheme: dark; scroll-behavior: smooth; }
 
 body {

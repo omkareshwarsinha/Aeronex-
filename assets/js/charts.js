@@ -10,6 +10,37 @@
 
   var registry = new Map();
 
+  function palette() {
+    var light = document.documentElement.getAttribute("data-theme") === "light";
+    return light ? {
+      track: "rgba(15, 42, 68, 0.10)",
+      inner: "rgba(15, 42, 68, 0.14)",
+      tickMajor: "rgba(15, 42, 68, 0.46)",
+      tickMinor: "rgba(15, 42, 68, 0.24)",
+      end: "#0b1c2e",
+      scale: "rgba(71, 85, 105, 0.85)",
+      label: "rgba(71, 85, 105, 0.92)",
+      faint: "rgba(100, 116, 139, 0.9)",
+      emptyText: "rgba(71, 85, 105, 0.95)",
+      grid: "rgba(15, 42, 68, 0.10)",
+      gridLabel: "rgba(71, 85, 105, 0.85)",
+      bg: "#ffffff"
+    } : {
+      track: "rgba(255, 255, 255, 0.075)",
+      inner: "rgba(255, 255, 255, 0.10)",
+      tickMajor: "rgba(234, 244, 255, 0.38)",
+      tickMinor: "rgba(234, 244, 255, 0.16)",
+      end: "#f2fbff",
+      scale: "rgba(168, 188, 209, 0.72)",
+      label: "rgba(168, 188, 209, 0.78)",
+      faint: "rgba(112, 137, 163, 0.9)",
+      emptyText: "rgba(112, 137, 163, 0.9)",
+      grid: "rgba(255, 255, 255, 0.07)",
+      gridLabel: "rgba(168, 188, 209, 0.62)",
+      bg: "#050a12"
+    };
+  }
+
   function prefersReducedMotion() {
     try {
       return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -40,6 +71,7 @@
   }
 
   function drawGaugeFrame(ctx, width, height, options) {
+    var p = palette();
     var cx = width / 2;
     var cy = height / 2 + 8;
     var radius = Math.min(width, height) / 2 - 20;
@@ -65,14 +97,14 @@
     // Track
     ctx.lineCap = "round";
     ctx.lineWidth = 16;
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.075)";
+    ctx.strokeStyle = p.track;
     ctx.beginPath();
     ctx.arc(cx, cy, radius, start, start + sweep);
     ctx.stroke();
 
     // Thin inner tick ring
     ctx.lineWidth = 1;
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.10)";
+    ctx.strokeStyle = p.inner;
     ctx.beginPath();
     ctx.arc(cx, cy, radius - 16, start, start + sweep);
     ctx.stroke();
@@ -82,7 +114,7 @@
       var angle = start + sweep * (tick / 8);
       var inner = radius - 22;
       var outer = radius - 13;
-      ctx.strokeStyle = tick % 2 === 0 ? "rgba(234, 244, 255, 0.38)" : "rgba(234, 244, 255, 0.16)";
+      ctx.strokeStyle = tick % 2 === 0 ? p.tickMajor : p.tickMinor;
       ctx.lineWidth = tick % 2 === 0 ? 1.6 : 1;
       ctx.beginPath();
       ctx.moveTo(cx + Math.cos(angle) * inner, cy + Math.sin(angle) * inner);
@@ -106,14 +138,14 @@
 
       // End cap
       var endAngle = start + sweep * fraction;
-      ctx.fillStyle = "#f2fbff";
+      ctx.fillStyle = p.end;
       ctx.beginPath();
       ctx.arc(cx + Math.cos(endAngle) * radius, cy + Math.sin(endAngle) * radius, 4.5, 0, Math.PI * 2);
       ctx.fill();
     }
 
     // Scale labels
-    ctx.fillStyle = "rgba(168, 188, 209, 0.72)";
+    ctx.fillStyle = p.scale;
     ctx.font = "500 10px ui-sans-serif, system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -157,6 +189,7 @@
   }
 
   function drawLine(canvas, options) {
+    var p = palette();
     var points = options.points || [];
     var unit = options.unit || "";
     var color = options.color || "#22d3ee";
@@ -169,7 +202,7 @@
     var pad = { top: 16, right: 12, bottom: 26, left: 38 };
 
     ctx.save();
-    ctx.fillStyle = "rgba(168, 188, 209, 0.78)";
+    ctx.fillStyle = p.label;
     ctx.font = "500 10px ui-sans-serif, system-ui, sans-serif";
 
     var usable = points.filter(function (point) {
@@ -179,7 +212,7 @@
     if (!usable.length) {
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = "rgba(112, 137, 163, 0.9)";
+      ctx.fillStyle = p.emptyText;
       ctx.font = "500 13px ui-sans-serif, system-ui, sans-serif";
       ctx.fillText("No values available for this series", width / 2, height / 2 - 4);
       ctx.font = "400 11px ui-sans-serif, system-ui, sans-serif";
@@ -206,7 +239,7 @@
     function yAt(value) { return pad.top + (1 - (value - min) / (max - min)) * plotH; }
 
     // Grid + y labels
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
+    ctx.strokeStyle = p.grid;
     ctx.lineWidth = 1;
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
@@ -217,7 +250,7 @@
       ctx.moveTo(pad.left, y);
       ctx.lineTo(width - pad.right, y);
       ctx.stroke();
-      ctx.fillStyle = "rgba(168, 188, 209, 0.62)";
+      ctx.fillStyle = p.gridLabel;
       ctx.fillText(Math.abs(value) >= 100 ? Math.round(value) : value.toFixed(1), pad.left - 8, y);
     }
 
@@ -229,7 +262,7 @@
       if (index < 0 || index >= points.length) return;
       var point = points[index];
       if (!point.label) return;
-      ctx.fillStyle = "rgba(112, 137, 163, 0.9)";
+      ctx.fillStyle = p.emptyText;
       ctx.fillText(point.label, xAt(index), height - pad.bottom + 7);
     });
 
@@ -292,7 +325,7 @@
     if (unit) {
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
-      ctx.fillStyle = "rgba(112, 137, 163, 0.85)";
+      ctx.fillStyle = p.faint;
       ctx.fillText(unit, pad.left, 1);
     }
 
@@ -325,6 +358,7 @@
   }
 
   function drawSelection(canvas, index) {
+    var p = palette();
     var state = canvas._lineState;
     if (!state) return;
     var point = state.points[index];
@@ -347,7 +381,7 @@
     ctx.beginPath();
     ctx.arc(x, y, 4.5, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#050a12";
+    ctx.fillStyle = p.bg;
     ctx.beginPath();
     ctx.arc(x, y, 2, 0, Math.PI * 2);
     ctx.fill();
@@ -439,8 +473,25 @@
   }
 
   window.Aeronex = window.Aeronex || {};
+  function refreshTheme() {
+    document.querySelectorAll("canvas").forEach(function (canvas) {
+      if (canvas._gaugeOptions) drawGauge(canvas, canvas._gaugeOptions);
+      if (canvas._lineState) {
+        line(canvas, {
+          points: canvas._lineState.points,
+          unit: canvas._lineState.unit,
+          color: canvas._lineState.color,
+          height: canvas._lineState.heightCss,
+          onSelect: canvas._onSelect,
+          onLeave: canvas._onLeave
+        });
+      }
+    });
+  }
+
   window.Aeronex.charts = {
     gauge: gauge,
+    refreshTheme: refreshTheme,
     trend: trend,
     redraw: function (canvas) {
       if (canvas && canvas._lineState) {

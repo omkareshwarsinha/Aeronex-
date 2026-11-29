@@ -8,7 +8,7 @@
 
 ## 1. Executive summary
 
-All three deliverables exist. Both Android variants assemble successfully, the release APK is signed and its certificate verified, all 41 Android unit tests pass, every web script is syntax-clean, and the web application passes 61 headless assertions against a mocked Open-Meteo provider.
+All three deliverables exist. Both Android variants assemble successfully, the release APK is signed and its certificate verified, all 41 Android unit tests pass, every web script is syntax-clean, and the web application passes 66 headless assertions against a mocked Open-Meteo provider.
 
 **Important qualification:** no Android device or emulator was attached and no desktop browser was available. Nothing in this report claims a runtime UI smoke test, a permission-flow test or a deployment test on InfinityFree. Those gaps are listed in section 8 and in `01_DOCUMENTATION/LIMITATIONS_AND_RISKS.md`.
 
@@ -16,7 +16,7 @@ All three deliverables exist. Both Android variants assemble successfully, the r
 | --- | --- |
 | `01_DOCUMENTATION/` | 17 documents written, including all three competition-submission files and Mermaid diagrams |
 | `02_ANDROID_APP/` | Native Kotlin/XML/MVVM app, 73 Kotlin sources, 19 XML layouts, 41 passing unit tests, two APKs |
-| `03_WEB_VERSION/` | 26 files, static, build-free, PWA-ready, 61/61 headless checks passing |
+| `03_WEB_VERSION/` | 26 files, static, build-free, PWA-ready, 66/66 headless checks passing |
 | `AERONEX_WEB_INFINITYFREE.zip` | 0.19 MB — web site at ZIP root, extract into `htdocs/` |
 | `AERONEX_GIT_READY.zip` | 0.25 MB — web site at repo root, `docs/`, `.nojekyll`, reports |
 | This report | Actual commands, results, hashes, limitations, deployment steps, remaining work |
@@ -44,7 +44,7 @@ The final re-run reported `47 actionable tasks: 47 up-to-date`, confirming the a
 
 | Artefact | Path | Bytes | Size | Package |
 | --- | --- | ---: | ---: | --- |
-| Debug APK | `02_ANDROID_APP/APK/AERONEX-debug.apk` | 19,466,618 | 19 MB | `com.omniintellaeronex.r.debug` |
+| Debug APK | `02_ANDROID_APP/APK/AERONEX-debug.apk` | 19,466,668 | 19 MB | `com.omniintellaeronex.r.debug` |
 | Release APK | `02_ANDROID_APP/APK/AERONEX-release.apk` | 16,110,134 | 16 MB | `com.omniintellaeronex.r` |
 
 The copies in `APK/` were hash-compared with the Gradle outputs and are identical.
@@ -52,7 +52,7 @@ The copies in `APK/` were hash-compared with the Gradle outputs and are identica
 ### SHA-256 (APK files)
 
 ```
-68e68971a86d4be05bc783d13a781512dd585b6db9cd614d087f464487f2ca91  AERONEX-debug.apk
+68e68971a86d4be05bc783d13a781512dd585b6db9cd664d087f464487f2ca91  AERONEX-debug.apk
 4f6c1188da63c3afe9969acf286bacec77040ddb8c1d90f6a07a4ffce93ca909  AERONEX-release.apk
 ```
 
@@ -101,7 +101,7 @@ tests=41 failures=0 errors=0 skipped=0
 
 Suites are deterministic (no network, no Android runtime in tests).
 
-### Web harness — 61 / 61 assertions pass
+### Web harness — 66 / 66 assertions pass
 
 The web app was executed in a linkedom DOM with a mocked Open-Meteo provider and stubs for canvas, dialogs, storage, timers, geolocation and speech. The harness is a development tool outside the deliverable. It covered:
 
@@ -146,6 +146,8 @@ The service worker caches only the application shell, never provider responses. 
 Final web polish: an explicit loading banner, an error banner with a **Retry** button, a `<noscript>` fallback, a 16 px favicon, and an optional `.htaccess` that sets correct MIME types and cache headers on Apache hosts such as InfinityFree. `robots.txt` no longer points crawlers at a placeholder domain.
 
 Live-deployment bug fixed after testing on GitHub Pages: Open-Meteo's Air Quality API does **not** accept a `daily` parameter and returned HTTP 400. The web client now requests only `current` and `hourly`, and derives the five-day outlook locally from validated hourly maxima (labelled as derived in the UI). The loading and error banners are now mutually exclusive so a failed request cannot leave a spinner above the Retry control.
+
+A second live bug was traced to CSS: `.banner { display:flex }` overrode the browser's `[hidden]` rule, so "hidden" loading/error/offline/stale banners stayed visible and looked like permanent errors. A global `[hidden] { display:none !important }` fixes every hidden element. A **dark/light theme toggle** was also added (top-bar sun/moon button plus Settings → Appearance), with a full light palette in `assets/css/theme.css`, persisted preference, and theme-aware canvas chart colours.
 
 ---
 

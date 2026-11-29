@@ -107,7 +107,7 @@ Android stores a Gson-serialised snapshot cache per location plus per-pollutant 
 
 - Both Android variants assembled successfully; release signature verified with `apksigner` (SHA-256 certificate digest `320d9f3a…c97d3`).
 - 41/41 Android domain unit tests pass, covering breakpoints, CPCB completeness, freshness boundaries, emission arithmetic, indoor rules, trend detection and planner behaviour.
-- The web client passed 61 headless assertions using linkedom with a mocked Open-Meteo provider, covering render, navigation, modals, forms, offline fallback, missing-data handling and engine equivalence. The harness found and fixed three real defects, including the null-to-zero coercion bug.
+- The web client passed 66 headless assertions using linkedom with a mocked Open-Meteo provider, covering render, navigation, modals, forms, offline fallback, missing-data handling and engine equivalence. The harness found and fixed three real defects, including the null-to-zero coercion bug.
 - **No device, emulator or desktop browser was attached.** Runtime UI, permission flows and target-host deployment are explicitly unverified and listed in `LIMITATIONS_AND_RISKS.md`.
 
 ## 9. Conclusion
