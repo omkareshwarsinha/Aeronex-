@@ -1,46 +1,4 @@
-<div align="center">
 
-<style>
-.grad {
-  background: linear-gradient(90deg,#22d3ee,#34d399,#60a5fa,#22d3ee);
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: gradflow 6s linear infinite;
-}
-@keyframes gradflow { 0%{background-position:0% 50%} 100%{background-position:300% 50%} }
-
-.type { overflow: hidden; white-space: nowrap; display: inline-block; vertical-align: bottom;
-  border-right: 2px solid #22d3ee; animation: typing 4s steps(52,end) infinite, blink .8s step-end infinite; }
-@keyframes typing { 0%{width:0} 55%,90%{width:52ch} 100%{width:0} }
-@keyframes blink { 50%{border-color:transparent} }
-
-.cursor { animation: blink 1s step-end infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-
-.ticker-wrap { overflow: hidden; width: 100%; max-width: 760px; margin: 14px auto 6px;
-  border: 1px solid #1e3a4a; border-radius: 999px; background: #0c1626; padding: 6px 0; }
-.ticker { display: inline-block; white-space: nowrap; padding-left: 100%;
-  color: #a8bcd1; font-size: 12px; letter-spacing: .08em;
-  animation: scroll 22s linear infinite; }
-@keyframes scroll { 0%{transform:translateX(0)} 100%{transform:translateX(-100%)} }
-
-.pulse { display:inline-block; width:8px; height:8px; border-radius:50%; background:#34d399;
-  box-shadow:0 0 0 0 rgba(52,211,153,.7); animation: pulse 1.8s infinite; }
-@keyframes pulse { 70%{box-shadow:0 0 0 10px rgba(52,211,153,0)} 100%{box-shadow:0 0 0 0 rgba(52,211,153,0)} }
-
-.bar { height:7px; border-radius:99px; background:#13243a; overflow:hidden; margin:4px 0 10px; }
-.bar > i { display:block; height:100%; background:linear-gradient(90deg,#22d3ee,#34d399);
-  animation: grow 2.4s ease-out both; }
-@keyframes grow { from{width:0} }
-
-.float { display:inline-block; animation: float 3s ease-in-out infinite; }
-@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
-
-.card { border:1px solid #1e3a4a; border-radius:18px; padding:14px 16px; margin:10px 0;
-  background:linear-gradient(155deg,#0e1c2d,#08111e); }
-</style>
 
 # <span class="grad">AERONEX</span>
 
