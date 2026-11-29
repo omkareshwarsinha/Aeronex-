@@ -59,7 +59,7 @@ Two upload-ready archives sit next to this folder, in the project root:
 
 | ZIP | Size | Use |
 | --- | ---: | --- |
-| `AERONEX_WEB_INFINITYFREE.zip` | 0.18 MB | Extract into `htdocs/`; the site is at the ZIP root and runs immediately |
+| `AERONEX_WEB_INFINITYFREE.zip` | 0.19 MB | Extract into `htdocs/`; the site is at the ZIP root and runs immediately |
 | `AERONEX_GIT_READY.zip` | 0.25 MB | Site at the repository root, all documentation in `docs/`, `.nojekyll` and a repository README — push straight to GitHub/GitLab |
 
 Both are far below a 9 MB upload limit and contain no APKs, build folders or secrets.

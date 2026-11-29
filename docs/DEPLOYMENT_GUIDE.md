@@ -47,7 +47,7 @@ Full step-by-step instructions are in `03_WEB_VERSION/DEPLOYMENT_GUIDE.md`. Summ
 
 | Archive | Size | Contents |
 | --- | ---: | --- |
-| `AERONEX_WEB_INFINITYFREE.zip` | 0.18 MB | The web site at the archive root — extract into `htdocs/` and it runs |
+| `AERONEX_WEB_INFINITYFREE.zip` | 0.19 MB | The web site at the archive root — extract into `htdocs/` and it runs |
 | `AERONEX_GIT_READY.zip` | 0.25 MB | Web site at repository root, `docs/` with all documentation, `.nojekyll`, repository README and final report |
 
 Neither archive contains APKs, Gradle build folders or credentials, and both are well under the 9 MB upload limit.

@@ -17,7 +17,7 @@ All three deliverables exist. Both Android variants assemble successfully, the r
 | `01_DOCUMENTATION/` | 17 documents written, including all three competition-submission files and Mermaid diagrams |
 | `02_ANDROID_APP/` | Native Kotlin/XML/MVVM app, 73 Kotlin sources, 19 XML layouts, 41 passing unit tests, two APKs |
 | `03_WEB_VERSION/` | 26 files, static, build-free, PWA-ready, 61/61 headless checks passing |
-| `AERONEX_WEB_INFINITYFREE.zip` | 0.18 MB — web site at ZIP root, extract into `htdocs/` |
+| `AERONEX_WEB_INFINITYFREE.zip` | 0.19 MB — web site at ZIP root, extract into `htdocs/` |
 | `AERONEX_GIT_READY.zip` | 0.25 MB — web site at repo root, `docs/`, `.nojekyll`, reports |
 | This report | Actual commands, results, hashes, limitations, deployment steps, remaining work |
 
