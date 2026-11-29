@@ -56,6 +56,8 @@
 
 **By OmniIntell Labs** · Native Android app + build-free static web app
 
+### 🚀 Live web demo → [omkareshwarsinha.github.io/Aeronex-](https://omkareshwarsinha.github.io/Aeronex-/)
+
 </div>
 
 ---
@@ -173,7 +175,7 @@ python3 -m http.server 8080
 ```
 
 ### GitHub Pages
-This repository is already Pages-ready: the site is at the root and `.nojekyll` is included. Enable Pages from `Settings → Pages → Deploy from a branch → main / root`.
+Already enabled → **https://omkareshwarsinha.github.io/Aeronex-/**. The site is at the repository root and `.nojekyll` is included, so GitHub serves every file verbatim.
 
 ### InfinityFree subdomain
 1. Create the site and enable **Free SSL** (HTTPS is needed for the service worker and GPS).
