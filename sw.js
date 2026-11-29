@@ -9,7 +9,7 @@
  *   same-origin static   -> stale while revalidate
  *   cross-origin (API)   -> untouched
  */
-var CACHE = "aeronex-shell-v1";
+var CACHE = "aeronex-shell-v2";
 var SHELL = [
   "./",
   "./index.html",
