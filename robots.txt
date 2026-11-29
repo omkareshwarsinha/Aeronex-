@@ -1,0 +1,7 @@
+# AERONEX — static web version
+# No sitemap line by design: the final InfinityFree subdomain is chosen at upload
+# time, so pointing crawlers at a placeholder domain would be misleading.
+User-agent: *
+Allow: /
+Disallow: /assets/js/
+Disallow: /sw.js

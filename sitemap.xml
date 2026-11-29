@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AERONEX is a hash-routed single-page app: every view lives at "/".
+  This sitemap is valid on any domain and needs no editing. If you later want
+  search-engine indexing of individual views, add absolute <url> entries using
+  your own deployed domain.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+</urlset>

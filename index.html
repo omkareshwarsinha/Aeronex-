@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#050A12" />
+<meta name="description" content="AERONEX by OmniIntell Labs — environmental intelligence: modelled air quality, lower-exposure planning, indoor guidance, emission comparisons and local history." />
+<title>AERONEX · Environmental Intelligence</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="assets/icons/favicon.png" sizes="32x32" />
+<link rel="icon" href="assets/icons/favicon-16.png" sizes="16x16" />
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/components.css" />
+<link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript>
+  <div class="noscript-note">AERONEX needs JavaScript enabled to load Open-Meteo data and draw its charts. Please enable JavaScript and reload.</div>
+</noscript>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+  <symbol id="i-explore" viewBox="0 0 24 24"><path d="M12 10.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm2.19 12.19L6 18l3.81-8.19L18 6l-3.81 8.19z"/></symbol>
+  <symbol id="i-assistant" viewBox="0 0 24 24"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zM11.5 9.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></symbol>
+  <symbol id="i-planner" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></symbol>
+  <symbol id="i-insights" viewBox="0 0 24 24"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zM16.2 13H19v6h-2.8z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM9.5 14A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M19.14 12.94a7.6 7.6 0 0 0 .06-.94 7.6 7.6 0 0 0-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7.3 7.3 0 0 0-1.62-.94l-.36-2.54a.49.49 0 0 0-.48-.41h-3.84a.49.49 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.74 8.87a.5.5 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.04.64.09.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61l-2.03-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></symbol>
+  <symbol id="i-family" viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.76-4.24L13 11h7V4l-2.35 2.35z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></symbol>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4 4 0 0 0-2.5-3.7v7.4a4 4 0 0 0 2.5-3.7zM14 3.23v2.06A7 7 0 0 1 14 16.7v2.06A9 9 0 0 0 14 3.23z"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="AERONEX home">
+    <span class="brand-mark" aria-hidden="true"><span></span></span>
+    <span class="brand-text"><strong>AERONEX</strong><small>OMNIINTELL LABS</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button class="chip location-chip" id="topLocation" type="button" aria-label="Change location">
+      <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
+      <span id="topLocationLabel">Choose location</span>
+    </button>
+    <button class="icon-btn" id="topFamily" type="button" aria-label="Family profiles">
+      <svg class="icon" aria-hidden="true"><use href="#i-family"></use></svg>
+    </button>
+    <button class="icon-btn" id="topSettings" type="button" aria-label="Settings">
+      <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="app-main">
+
+  <!-- HOME -->
+  <section class="view is-active" id="view-home" aria-labelledby="home-title">
+    <div class="view-head">
+      <p class="eyebrow">Environmental intelligence</p>
+      <h1 id="home-title" class="hero-title"><span id="homeLocationName">—</span></h1>
+      <p class="muted" id="homeLocationMeta">Search for a city or use your location.</p>
+    </div>
+
+    <div class="banner banner-info" id="loadingBanner" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <p id="loadingText">Loading modelled air quality…</p>
+    </div>
+    <div class="banner banner-error" id="errorBanner" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-warning"></use></svg>
+      <p id="errorText">Air quality could not be loaded.</p>
+      <button class="btn btn-outline" id="retryButton" type="button">Retry</button>
+    </div>
+    <div class="banner banner-warning" id="offlineBanner" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-warning"></use></svg>
+      <p id="offlineText">Showing the last saved snapshot.</p>
+    </div>
+    <div class="banner banner-info" id="staleBanner" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+      <p id="staleText">This snapshot is stale. Refresh before making decisions.</p>
+    </div>
+
+    <section class="glass hero-card" aria-label="Current modelled air quality">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow" id="aqiScaleLabel">US AQI</p>
+          <p class="badge badge-modelled" id="dataTypeBadge">MODELLED</p>
+        </div>
+        <button class="icon-btn" id="refreshButton" type="button" aria-label="Refresh data">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+        </button>
+      </div>
+      <div class="gauge-wrap">
+        <canvas id="aqiGauge" width="320" height="320" role="img" aria-label="Air quality gauge"></canvas>
+        <div class="gauge-center">
+          <span class="gauge-value" id="aqiValue">—</span>
+          <span class="gauge-caption" id="aqiCaption">AQI</span>
+        </div>
+      </div>
+      <p class="hero-category" id="aqiCategory">—</p>
+      <p class="hero-guidance" id="aqiGuidance">Load a location to see modelled air quality.</p>
+      <div class="hero-meta">
+        <span id="freshnessLabel">—</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span id="dominantPollutant">Dominant: unavailable</span>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Pollutant breakdown</h2>
+      <span class="muted small" id="pollutantCaption">Current hour</span>
+    </div>
+    <div class="pollutant-grid" id="pollutantGrid"></div>
+
+    <div class="section-head">
+      <h2>Next 24 hours</h2>
+      <span class="muted small" id="chartRange">Modelled US AQI</span>
+    </div>
+    <div class="card chart-card">
+      <canvas id="hourlyChart" height="220" role="img" aria-label="24 hour air quality trend"></canvas>
+      <p class="chart-readout" id="chartReadout" hidden></p>
+    </div>
+
+    <div class="section-head"><h2>Five-day outlook</h2></div>
+    <div class="forecast-row" id="forecastRow"></div>
+
+    <section class="card weather-card" id="weatherCard" hidden>
+      <div>
+        <p class="eyebrow">Weather context</p>
+        <p class="weather-temp" id="weatherTemp">—</p>
+        <p class="muted" id="weatherLabel">—</p>
+      </div>
+      <dl class="weather-facts">
+        <div><dt>Wind</dt><dd id="weatherWind">—</dd></div>
+        <div><dt>Humidity</dt><dd id="weatherHumidity">—</dd></div>
+      </dl>
+    </section>
+
+    <div class="split-cards">
+      <section class="glass card">
+        <p class="eyebrow">Better outdoor window</p>
+        <h3 id="bestWindowHeadline">—</h3>
+        <p class="muted" id="bestWindowBody">No favourable window in the next 24 hours.</p>
+        <button class="btn btn-text" type="button" data-goto="planner">Open planner</button>
+      </section>
+      <section class="card">
+        <p class="eyebrow">Indoor guidance</p>
+        <p class="muted" id="indoorPreview">AERONEX does not measure indoor air quality.</p>
+        <button class="btn btn-text" type="button" id="openIndoor">Indoor environment</button>
+      </section>
+    </div>
+
+    <footer class="attribution">
+      <p id="sourceLine">Air quality and weather: Open-Meteo. AQI breakpoints: US EPA / CPCB reference tables.</p>
+      <p>Model output, not a monitoring-station measurement. Not medical advice.</p>
+    </footer>
+  </section>
+
+  <!-- EXPLORE -->
+  <section class="view" id="view-explore" aria-labelledby="explore-title">
+    <div class="view-head">
+      <h1 id="explore-title">Explore locations</h1>
+      <p class="muted">Search, save and compare environments.</p>
+    </div>
+    <form class="search-row" id="searchForm" role="search">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+      <input id="searchInput" type="search" placeholder="City, region or country" autocomplete="off" enterkeyhint="search" aria-label="Search for a city" />
+      <button class="icon-btn" id="clearSearch" type="button" aria-label="Clear search" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </form>
+    <div class="row-actions">
+      <button class="btn btn-outline" id="useMyLocation" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Use my location
+      </button>
+      <button class="chip" id="compareToggle" type="button">Compare</button>
+    </div>
+
+    <section id="resultsSection" hidden>
+      <div class="section-head"><h2>Search results</h2></div>
+      <p class="muted" id="noResults" hidden>No matching places. Try a different spelling or add the country.</p>
+      <div class="location-list" id="resultsList"></div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Saved locations</h2></div>
+      <p class="muted" id="noSaved">No saved locations yet. Search above and tap the bookmark.</p>
+      <div class="location-list" id="savedList"></div>
+    </section>
+
+    <section class="comparison-panel" id="comparisonPanel" hidden>
+      <div class="section-head">
+        <h2>Location comparison</h2>
+        <button class="icon-btn" id="closeComparison" type="button" aria-label="Close comparison">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <p class="muted" id="comparisonHint">Select two or three saved locations to compare.</p>
+      <div class="comparison-results" id="comparisonResults"></div>
+      <button class="btn" id="runComparison" type="button">Compare selected</button>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Recently viewed</h2></div>
+      <div class="location-list" id="recentList"></div>
+    </section>
+  </section>
+
+  <!-- ASSISTANT -->
+  <section class="view assistant-view" id="view-assistant" aria-labelledby="assistant-title">
+    <div class="view-head compact">
+      <div>
+        <h1 id="assistant-title">AERONEX Assistant</h1>
+        <p class="muted">Rule-based explanations grounded in the loaded snapshot.</p>
+      </div>
+      <button class="icon-btn" id="clearChat" type="button" aria-label="Clear conversation">
+        <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+      </button>
+    </div>
+    <div class="banner banner-info" id="contextCard" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+      <p id="contextText">—</p>
+    </div>
+    <div class="banner banner-warning" id="noContextCard">
+      <svg class="icon" aria-hidden="true"><use href="#i-warning"></use></svg>
+      <p>Open Home once so the assistant has verified environmental data to explain.</p>
+    </div>
+    <div class="chat-list" id="chatList" aria-live="polite"></div>
+    <div class="suggestions" id="suggestions"></div>
+    <form class="chat-input" id="chatForm">
+      <input id="chatInput" type="text" placeholder="Ask about today's air, pollutants, timing or indoor air…" autocomplete="off" aria-label="Ask the assistant" />
+      <button class="send-btn" type="submit" aria-label="Send">
+        <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+      </button>
+    </form>
+    <p class="local-note">Local deterministic engine. No cloud AI model is called. Not medical advice.</p>
+  </section>
+
+  <!-- PLANNER -->
+  <section class="view" id="view-planner" aria-labelledby="planner-title">
+    <div class="view-head">
+      <h1 id="planner-title">Daily planner</h1>
+      <p class="muted">Lower-exposure windows, not guarantees.</p>
+    </div>
+    <div class="segmented" role="tablist" aria-label="Day">
+      <button class="seg is-active" id="dayToday" type="button" role="tab" aria-selected="true">Today</button>
+      <button class="seg" id="dayTomorrow" type="button" role="tab" aria-selected="false">Tomorrow</button>
+    </div>
+    <p class="muted planner-summary" id="plannerSummary">Loading…</p>
+    <div class="section-head"><h2>Outdoor windows</h2></div>
+    <div class="window-list" id="windowList"></div>
+    <p class="muted small" id="plannerMethod">Scores combine modelled AQI, weather and your profile. They rank hours against each other and cannot guarantee safety.</p>
+
+    <div class="section-head"><h2>Travel emissions</h2></div>
+    <p class="muted">Compare modes for a distance you enter.</p>
+    <form class="emission-form" id="emissionForm">
+      <label class="field">
+        <span>Distance (km, one way)</span>
+        <input id="distanceInput" type="number" min="0.1" max="5000" step="0.1" value="10" inputmode="decimal" />
+      </label>
+      <button class="btn" type="submit">Compare modes</button>
+    </form>
+    <div class="emission-results" id="emissionResults" hidden></div>
+    <p class="muted small" id="emissionAssumptions">Estimates use published average factors; they are not measurements of your trip.</p>
+    <button class="btn btn-outline" id="saveComparison" type="button" hidden>Save comparison</button>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section class="view" id="view-insights" aria-labelledby="insights-title">
+    <div class="view-head row-between">
+      <div>
+        <h1 id="insights-title">Insights</h1>
+        <p class="muted">History stored on this device.</p>
+      </div>
+      <button class="btn btn-outline" id="exportButton" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Export CSV
+      </button>
+    </div>
+    <div class="range-row" id="rangeRow" role="group" aria-label="Time range">
+      <button class="chip is-active" data-hours="24" type="button">24 h</button>
+      <button class="chip" data-hours="72" type="button">3 d</button>
+      <button class="chip" data-hours="168" type="button">7 d</button>
+      <button class="chip" data-hours="720" type="button">30 d</button>
+    </div>
+    <p class="muted small" id="dataPoints">No stored readings yet. Open Home while online to start building history.</p>
+    <div class="pollutant-chips" id="pollutantChips"></div>
+    <div class="card chart-card">
+      <canvas id="trendChart" height="240" role="img" aria-label="Stored pollutant trend"></canvas>
+    </div>
+    <div class="trend-list" id="trendList"></div>
+    <p class="muted small" id="coverageNote"></p>
+    <div class="section-head"><h2>Observations</h2></div>
+    <div class="observations" id="observations"></div>
+    <div class="section-head"><h2>Saved items</h2></div>
+    <p class="muted" id="noSavedItems">Nothing saved yet. Save a planner window or indoor guidance to keep it here.</p>
+    <div class="saved-list" id="savedItems"></div>
+    <button class="btn btn-text danger" id="clearHistory" type="button">Delete stored history</button>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="Primary">
+  <button class="nav-item is-active" data-view="home" type="button" aria-current="page">
+    <svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span>Home</span>
+  </button>
+  <button class="nav-item" data-view="explore" type="button">
+    <svg class="icon" aria-hidden="true"><use href="#i-explore"></use></svg><span>Explore</span>
+  </button>
+  <button class="nav-item" data-view="assistant" type="button">
+    <svg class="icon" aria-hidden="true"><use href="#i-assistant"></use></svg><span>Assistant</span>
+  </button>
+  <button class="nav-item" data-view="planner" type="button">
+    <svg class="icon" aria-hidden="true"><use href="#i-planner"></use></svg><span>Planner</span>
+  </button>
+  <button class="nav-item" data-view="insights" type="button">
+    <svg class="icon" aria-hidden="true"><use href="#i-insights"></use></svg><span>Insights</span>
+  </button>
+</nav>
+
+<!-- Location modal -->
+<dialog class="modal" id="locationModal" aria-labelledby="locationModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="locationModalTitle">Choose a location</h2>
+      <button class="icon-btn" type="button" data-close="locationModal" aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <form class="search-row" id="modalSearchForm" role="search">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+      <input id="modalSearchInput" type="search" placeholder="City, region or country" autocomplete="off" aria-label="Search for a city" />
+    </form>
+    <div class="row-actions">
+      <button class="btn btn-outline" id="modalUseLocation" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Use my location
+      </button>
+    </div>
+    <p class="muted small">GPS is optional. Manual search always works.</p>
+    <div class="location-list" id="modalResults"></div>
+  </div>
+</dialog>
+
+<!-- Settings modal -->
+<dialog class="modal" id="settingsModal" aria-labelledby="settingsTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="settingsTitle">Settings</h2>
+      <button class="icon-btn" type="button" data-close="settingsModal" aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <h3>AQI scale</h3>
+    <p class="muted small">AERONEX shows the index supplied by the provider and labels the scale. CPCB is unavailable because NH₃ is not provided by Open-Meteo.</p>
+    <label class="radio-row"><input type="radio" name="aqiScale" value="us" checked /> US EPA AQI</label>
+    <label class="radio-row"><input type="radio" name="aqiScale" value="eu" /> European AQI</label>
+    <label class="radio-row is-disabled"><input type="radio" name="aqiScale" value="cpcb" disabled /> CPCB AQI (India) — unavailable</label>
+
+    <h3>Voice output</h3>
+    <label class="switch-row"><input type="checkbox" id="ttsToggle" /> Read assistant answers aloud</label>
+    <label class="field"><span>Speech rate <output id="rateOutput">0.95</output></span>
+      <input type="range" id="speechRate" min="0.5" max="2" step="0.05" value="0.95" />
+    </label>
+    <button class="btn btn-outline" id="testVoice" type="button">Test voice</button>
+
+    <h3>Background refresh</h3>
+    <p class="muted small">The web app refreshes when you open it and when you press refresh. Browsers do not run reliable background jobs.</p>
+    <label class="field"><span>Reminder interval (stored preference)</span>
+      <select id="refreshInterval">
+        <option value="1">Every hour</option>
+        <option value="3" selected>Every 3 hours</option>
+        <option value="6">Every 6 hours</option>
+        <option value="12">Every 12 hours</option>
+      </select>
+    </label>
+
+    <h3>Electricity grid for EV estimates</h3>
+    <label class="field"><span>Grid region</span>
+      <select id="gridRegion">
+        <option value="INDIA">India</option>
+        <option value="EUROPE">Europe (EU-27)</option>
+        <option value="UK">United Kingdom</option>
+        <option value="US">United States</option>
+        <option value="GLOBAL">Global average</option>
+      </select>
+    </label>
+
+    <h3>Data and privacy</h3>
+    <p class="muted small">No account, no tracking, no advertising SDK. Profiles and history stay in this browser. Requests go directly to Open-Meteo.</p>
+    <button class="btn btn-outline danger" id="deleteAllData" type="button">Delete all local data</button>
+
+    <h3>Data providers</h3>
+    <p class="small">Open-Meteo Air Quality — <strong>Active</strong></p>
+    <p class="small">OpenAQ — <strong>Disabled</strong>. Requires an API key; a shared key in a public site can be extracted, so station data is not enabled.</p>
+    <p class="muted small">Air quality and weather: Open-Meteo (open-meteo.com). Geocoding: Open-Meteo. AQI breakpoints: US EPA and CPCB reference tables. Emission factors: DEFRA/BEIS 2023 and regional grid averages. AERONEX is an independent product by OmniIntell Labs and is not endorsed by Open-Meteo.</p>
+  </div>
+</dialog>
+
+<!-- Family modal -->
+<dialog class="modal" id="familyModal" aria-labelledby="familyTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="familyTitle">Family profiles</h2>
+      <button class="icon-btn" type="button" data-close="familyModal" aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <p class="muted small">Optional, local-only context. Stored in this browser, never uploaded. Used only to adjust explanations and relative scoring. Not a diagnosis.</p>
+    <button class="btn" id="addProfile" type="button">Add profile</button>
+    <p class="muted" id="noProfiles">No profiles yet. Add one to personalise guidance, or use the app without one.</p>
+    <div class="profile-list" id="profileList"></div>
+  </div>
+</dialog>
+
+<!-- Profile editor -->
+<dialog class="modal" id="profileModal" aria-labelledby="profileModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="profileModalTitle">Add profile</h2>
+      <button class="icon-btn" type="button" data-close="profileModal" aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <form id="profileForm">
+      <input type="hidden" id="profileId" value="0" />
+      <label class="field"><span>Profile name</span><input id="profileName" required maxlength="60" placeholder="e.g. Home, Office, Ravi" /></label>
+      <label class="field"><span>Household size</span><input id="profileHousehold" type="number" min="1" max="30" value="1" /></label>
+      <label class="check-row"><input type="checkbox" id="profileChildren" /> Children in household</label>
+      <label class="check-row"><input type="checkbox" id="profileOlder" /> Older adults in household</label>
+      <label class="check-row"><input type="checkbox" id="profileOutdoorWork" /> Outdoor work routine</label>
+      <fieldset class="check-group">
+        <legend>Self-reported sensitivities</legend>
+        <label class="check-row"><input type="checkbox" value="RESPIRATORY" /> Respiratory sensitivity</label>
+        <label class="check-row"><input type="checkbox" value="CARDIOVASCULAR" /> Cardiovascular sensitivity</label>
+        <label class="check-row"><input type="checkbox" value="ALLERGIES" /> Seasonal allergies</label>
+        <label class="check-row"><input type="checkbox" value="PREGNANCY" /> Pregnancy</label>
+        <label class="check-row"><input type="checkbox" value="OTHER" /> Other</label>
+      </fieldset>
+      <label class="field"><span>Outdoor exercise routine</span>
+        <select id="profileExercise">
+          <option value="NONE">I rarely exercise outdoors</option>
+          <option value="OCCASIONAL" selected>1–3 hours a week</option>
+          <option value="REGULAR">4–7 hours a week</option>
+          <option value="FREQUENT">8+ hours a week</option>
+        </select>
+      </label>
+      <label class="field"><span>Usual commute</span>
+        <select id="profileCommute">
+          <option value="MOSTLY_REMOTE">Mostly at home</option>
+          <option value="WALK_OR_CYCLE">Walk or cycle</option>
+          <option value="PUBLIC_TRANSPORT">Public transport</option>
+          <option value="PRIVATE_VEHICLE">Private vehicle</option>
+          <option value="MIXED" selected>Mixed</option>
+        </select>
+      </label>
+      <label class="check-row"><input type="checkbox" id="profilePrimary" /> Primary profile</label>
+      <div class="modal-actions">
+        <button class="btn btn-outline" type="button" data-close="profileModal">Cancel</button>
+        <button class="btn" type="submit">Save profile</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- Indoor modal -->
+<dialog class="modal" id="indoorModal" aria-labelledby="indoorTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="indoorTitle">Indoor environment</h2>
+      <button class="icon-btn" type="button" data-close="indoorModal" aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <div class="banner banner-warning">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+      <p>AERONEX does not measure indoor air quality. These are general suggestions informed by outdoor model data.</p>
+    </div>
+    <p class="eyebrow">Outdoor reference</p>
+    <p class="muted" id="indoorReference">—</p>
+    <form class="emission-form" id="cadrForm">
+      <label class="field"><span>Room area for purifier sizing (m²)</span>
+        <input id="cadrArea" type="number" min="1" max="1000" step="1" placeholder="e.g. 24" />
+      </label>
+      <button class="btn" type="submit">Calculate CADR</button>
+    </form>
+    <div class="card cadr-card" id="cadrCard" hidden>
+      <p class="eyebrow">Suggested clean-air delivery rate</p>
+      <p class="cadr-value" id="cadrValue">—</p>
+      <p class="muted small" id="cadrNote">—</p>
+    </div>
+    <div class="guidance-list" id="indoorList"></div>
+    <button class="btn btn-outline" id="saveIndoor" type="button">Save guidance</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script src="assets/js/assistant.js"></script>
+<script src="assets/js/planner.js"></script>
+<script src="assets/js/insights.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "name": "AERONEX — Environmental Intelligence",
+  "short_name": "AERONEX",
+  "description": "Modelled air quality, lower-exposure planning, indoor guidance, emission comparisons and local history by OmniIntell Labs.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#050a12",
+  "theme_color": "#050a12",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["health", "utilities", "environment"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Check air quality at my saved place",
+      "short_name": "Air quality",
+      "url": "./#home",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Open the local assistant",
+      "short_name": "Assistant",
+      "url": "./#assistant",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
