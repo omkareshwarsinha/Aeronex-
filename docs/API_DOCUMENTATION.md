@@ -4,7 +4,7 @@
 
 | Provider | Status | Used for | Key required |
 | --- | --- | --- | --- |
-| Open-Meteo Air Quality | **Active** | Current/hourly/daily pollutant concentrations, US AQI, European AQI | No |
+| Open-Meteo Air Quality | **Active** | Current/hourly pollutant concentrations, US AQI, European AQI; five-day outlook derived locally from hourly | No |
 | Open-Meteo Weather | **Active** | Temperature, humidity, wind, precipitation, weather code | No |
 | Open-Meteo Geocoding | **Active** | City search → coordinates and time zone | No |
 | OpenAQ station observations | **Disabled** | Real station measurements (future) | Yes — not embedded |
@@ -34,10 +34,11 @@ GET https://air-quality-api.open-meteo.com/v1/air-quality
   latitude, longitude          WGS84 decimal degrees
   current=pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone,us_aqi,european_aqi
   hourly=<same list>
-  daily=pm10_max,pm2_5_max,us_aqi_max,european_aqi_max
   timezone=auto
   forecast_days=5
 ```
+
+**Important:** this endpoint has **no `daily` parameter**. Sending `daily=...` returns HTTP 400 with a "Cannot initialize ForecastVariableDaily" reason. The five-day outlook is therefore **derived locally** from the validated hourly series (daily maxima of modelled concentrations and AQI) and labelled accordingly in the UI. These remain modelled values, not station observations.
 
 ### Weather (best-effort; failure does not fail the snapshot)
 

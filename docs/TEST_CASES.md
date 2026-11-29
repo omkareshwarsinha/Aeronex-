@@ -89,7 +89,7 @@ Result (last run, 2026-11-28): `tests=41 failures=0 errors=0 skipped=0`, BUILD S
 
 Hashes and sizes are in `FINAL_BUILD_REPORT.md`.
 
-## 3. Web harness (59 assertions, all passing)
+## 3. Web harness (61 assertions, all passing)
 
 Because no desktop browser or Android device was attached, the web client was exercised headlessly with **linkedom** as the DOM, a mocked `fetch` returning realistic Open-Meteo payloads, and stubs for canvas, dialogs, storage, timers and speech. The harness lives at `$TMP/opencode/aeronex-test/harness.js` and is not shipped in the deliverable.
 
@@ -111,8 +111,10 @@ Because no desktop browser or Android device was attached, the web client was ex
 | Explore | Compare mode panel, saved list, selection, comparison rows |
 | Partial data | PM2.5 stays null (not 0), PM10 preserved, EU fallback index used, gauge renders |
 | Empty payload | Error surfaced, gauge shows "—", no invented AQI, error banner visible with explanation |
-| Loading states | Loading banner hidden after a successful load, error banner hidden; retry button wired |
+| Loading states | Loading banner hidden after a successful load and on error; it never overlaps the error banner; retry button wired |
 | No-script fallback | `<noscript>` message present for browsers with JavaScript disabled |
+| Air Quality API request | No `daily` parameter is sent (that endpoint has no daily variables and returns HTTP 400); `us_aqi` is requested |
+| Derived outlook | Five-day cards are built from validated hourly values and marked `derivedFromHourly` |
 
 The harness caught and led to fixes for three real defects: `engine.js` missing from the script list, `window` shadowed by a planner loop variable, and `Number(null)` converting missing provider values to zero. A canvas hover bug that cleared the trend chart was also found and fixed.
 

@@ -61,7 +61,7 @@ FINAL_BUILD_REPORT.md  actual build status, hashes, test results, limitations
 
 - Debug and signed release APKs build successfully; signature verified with `apksigner`.
 - 41/41 Android domain unit tests pass.
-- Web client passes 59 headless assertions covering rendering, routing, engines, forms, offline fallback and missing-data handling.
+- Web client passes 61 headless assertions covering rendering, routing, engines, forms, offline fallback and missing-data handling.
 - No device or desktop browser was attached, so runtime UI and target-host deployment remain unverified and are documented as such.
 
 AERONEX is a complete, working product with an explicit account of what is proven and what still needs a device.

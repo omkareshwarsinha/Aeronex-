@@ -63,13 +63,13 @@ Built eight fragments with eight ViewModels and nine adapters: dashboard, explor
 
 ## Phase 8 — Web verification and bug fixes
 
-A linkedom-based headless harness with mocked Open-Meteo responses was built outside the deliverable. It grew to 59 assertions and found three genuine defects:
+A linkedom-based headless harness with mocked Open-Meteo responses was built outside the deliverable. It grew to 61 assertions and found three genuine defects:
 
 1. `engine.js` was absent from `index.html` — the app would have been blank.
 2. `planner.js` shadowed the global `window` with a loop variable named `window`, breaking the window cards.
 3. `Number(null)` converted missing provider values to zero in all three sanitizers and in geocoding/weather mapping — a direct violation of the product's central rule.
 
-A fourth issue — the canvas selection overlay clearing the chart on hover — was found by inspection and fixed with a non-clearing overlay context. After the fixes, all 59 assertions pass, including offline fallback, partial null data, empty payload handling, modals, forms, comparison and CSV export.
+A fourth issue — the canvas selection overlay clearing the chart on hover — was found by inspection and fixed with a non-clearing overlay context. After the fixes, all 61 assertions pass, including offline fallback, partial null data, empty payload handling, modals, forms, comparison and CSV export.
 
 ## Phase 9 — Documentation and report
 
@@ -82,7 +82,7 @@ Wrote the full documentation set (architecture with Mermaid diagrams, AQI method
 | Debug APK | Built, hash recorded |
 | Release APK | Built and signed, signature verified |
 | Unit tests | 41/41 pass |
-| Web scripts | Syntax-clean, 59/59 headless assertions pass |
+| Web scripts | Syntax-clean, 61/61 headless assertions pass |
 | Web deployment | Locally validated; InfinityFree not available |
 | Device runtime | Not tested — no device attached |
 

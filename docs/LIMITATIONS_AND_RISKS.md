@@ -7,7 +7,7 @@ This document is intentionally blunt. It separates what was verified from what w
 | Limitation | Impact | Mitigation / next step |
 | --- | --- | --- |
 | **No Android device or emulator was attached** (`adb devices` empty) | No runtime smoke test, no permission-flow test, no gesture/rotation test, no accessibility service check, no real-device performance measurement | Compile, 41 unit tests, APK signature and manifest inspection all passed. Run the M1–M12 manual checklist in `TEST_CASES.md` before public submission |
-| **No desktop browser** | No visual screenshot review of the real web layout | Headless DOM harness with 59 assertions covers logic and DOM wiring; a real browser pass is still required |
+| **No desktop browser** | No visual screenshot review of the real web layout | Headless DOM harness with 61 assertions covers logic and DOM wiring; a real browser pass is still required |
 | **No InfinityFree account** | Target-host behaviour (MIME types, HTTPS, injected ads, file-manager quirks) unverified | Deploy locally with `python3 -m http.server` and follow `03_WEB_VERSION/DEPLOYMENT_GUIDE.md` on the real host |
 | **Release minification disabled** | APK is larger than it could be; R8 has never run | Correct trade-off without a device test; `proguard-rules.pro` is ready for a device-tested release |
 | **compileSdk 36 with AGP 8.9.2** | Uses `android.suppressUnsupportedCompileSdk=36`; officially AGP 8.9.2 targets 35 | Both variants assemble successfully; prefer AGP with official 36 support in a future toolchain update |

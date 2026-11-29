@@ -145,7 +145,10 @@
       show("weatherCard", false);
       show("offlineBanner", false);
       show("staleBanner", false);
-      show("loadingBanner", !!state.loading);
+      // Loading and error are mutually exclusive: a failed request must not leave
+      // a spinner spinning underneath the error and retry controls.
+      var showLoading = !!state.loading && !state.error;
+      show("loadingBanner", showLoading);
       setText("loadingText", "Loading modelled air quality…");
       show("errorBanner", !!state.error);
       if (state.error) setText("errorText", state.error);

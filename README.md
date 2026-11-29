@@ -51,7 +51,7 @@
 <br>
 
 <div class="ticker-wrap"><div class="ticker">
-  <span class="pulse"></span> OPEN-METEO API ACTIVE&nbsp;&nbsp;◆&nbsp;&nbsp;ANDROID APK BUILT &amp; SIGNED&nbsp;&nbsp;◆&nbsp;&nbsp;STATIC WEB SITE READY&nbsp;&nbsp;◆&nbsp;&nbsp;41 UNIT TESTS PASS&nbsp;&nbsp;◆&nbsp;&nbsp;59 WEB CHECKS PASS&nbsp;&nbsp;◆&nbsp;&nbsp;NO API KEYS&nbsp;&nbsp;◆&nbsp;&nbsp;NO CLOUD AI&nbsp;&nbsp;◆&nbsp;&nbsp;
+  <span class="pulse"></span> OPEN-METEO API ACTIVE&nbsp;&nbsp;◆&nbsp;&nbsp;ANDROID APK BUILT &amp; SIGNED&nbsp;&nbsp;◆&nbsp;&nbsp;STATIC WEB SITE READY&nbsp;&nbsp;◆&nbsp;&nbsp;41 UNIT TESTS PASS&nbsp;&nbsp;◆&nbsp;&nbsp;61 WEB CHECKS PASS&nbsp;&nbsp;◆&nbsp;&nbsp;NO API KEYS&nbsp;&nbsp;◆&nbsp;&nbsp;NO CLOUD AI&nbsp;&nbsp;◆&nbsp;&nbsp;
 </div></div>
 
 **By OmniIntell Labs** · Native Android app + build-free static web app
@@ -207,7 +207,7 @@ WEB_DEPLOYMENT_GUIDE.md  hosting instructions
 | Android debug + signed release APK | Built |
 | Android unit tests | **41 / 41 pass** |
 | Web scripts | All syntax-clean |
-| Web headless DOM assertions | **59 / 59 pass** |
+| Web headless DOM assertions | **61 / 61 pass** |
 | Local HTTP serving | All paths 200, correct MIME types |
 | Real device / browser / InfinityFree | Not tested here — documented honestly in `docs/LIMITATIONS_AND_RISKS.md` |
 

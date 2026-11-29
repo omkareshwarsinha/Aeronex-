@@ -20,7 +20,6 @@
     "pm10", "pm2_5", "carbon_monoxide", "nitrogen_dioxide",
     "sulphur_dioxide", "ozone", "us_aqi", "european_aqi"
   ];
-  var DAILY_VARIABLES = ["pm10_max", "pm2_5_max", "us_aqi_max", "european_aqi_max"];
   var WEATHER_VARIABLES = [
     "temperature_2m", "relative_humidity_2m", "apparent_temperature",
     "precipitation", "weather_code", "wind_speed_10m", "wind_direction_10m", "is_day"
@@ -187,11 +186,40 @@
     });
   }
 
+  /** Daily maxima derived from validated hourly points (no `daily` API parameter). */
+  function deriveDaily(hourlyPoints, timeZone) {
+    var byDate = {};
+    hourlyPoints.forEach(function (hour) {
+      var date = hour.timeIso ? hour.timeIso.slice(0, 10) : null;
+      if (!date) return;
+      var bucket = byDate[date];
+      if (!bucket) bucket = byDate[date] = { pm25: [], pm10: [], us: [], eu: [] };
+      var pm25 = hour.values.PM2_5;
+      var pm10 = hour.values.PM10;
+      if (typeof pm25 === "number" && isFinite(pm25)) bucket.pm25.push(pm25);
+      if (typeof pm10 === "number" && isFinite(pm10)) bucket.pm10.push(pm10);
+      if (typeof hour.usAqi === "number" && isFinite(hour.usAqi)) bucket.us.push(hour.usAqi);
+      if (typeof hour.europeanAqi === "number" && isFinite(hour.europeanAqi)) bucket.eu.push(hour.europeanAqi);
+    });
+    function maxOf(list) { return list.length ? Math.max.apply(null, list) : null; }
+    return Object.keys(byDate).sort().slice(0, 5).map(function (date) {
+      var bucket = byDate[date];
+      return {
+        dateIso: date,
+        epoch: zonedTimeToEpoch(date + "T00:00", timeZone),
+        pm25Max: maxOf(bucket.pm25),
+        pm10Max: maxOf(bucket.pm10),
+        usAqiMax: maxOf(bucket.us),
+        europeanAqiMax: maxOf(bucket.eu),
+        derivedFromHourly: true
+      };
+    }).filter(function (point) { return point.epoch !== null; });
+  }
+
   function mapAirQuality(location, payload, retrievedAt) {
     var timezone = (payload.timezone && String(payload.timezone)) || location.timezone || "UTC";
     var current = payload.current || null;
     var hourly = payload.hourly || null;
-    var daily = payload.daily || null;
 
     var values = {};
     Object.keys(POLLUTANT_KEYS).forEach(function (pollutant) {
@@ -244,21 +272,10 @@
         ". This can happen over open ocean or where the model has no coverage.", "empty");
     }
 
-    var dailyPoints = [];
-    if (daily && Array.isArray(daily.time)) {
-      daily.time.forEach(function (date, index) {
-        var epoch = zonedTimeToEpoch(date + "T00:00", timezone);
-        if (epoch === null) return;
-        dailyPoints.push({
-          dateIso: date,
-          epoch: epoch,
-          pm25Max: Array.isArray(daily.pm2_5_max) ? sanitizeConcentration(daily.pm2_5_max[index]) : null,
-          pm10Max: Array.isArray(daily.pm10_max) ? sanitizeConcentration(daily.pm10_max[index]) : null,
-          usAqiMax: Array.isArray(daily.us_aqi_max) ? sanitizeAqi(daily.us_aqi_max[index]) : null,
-          europeanAqiMax: Array.isArray(daily.european_aqi_max) ? sanitizeAqi(daily.european_aqi_max[index]) : null
-        });
-      });
-    }
+    // The Air Quality API has no `daily` parameter (requesting one returns HTTP
+    // 400). Build the five-day outlook from the hourly series instead, so every
+    // value shown is still modelled provider output, just aggregated locally.
+    var dailyPoints = deriveDaily(hourlyPoints, timezone);
 
     return {
       location: {
@@ -348,7 +365,6 @@
       longitude: location.longitude,
       current: CURRENT_VARIABLES.join(","),
       hourly: CURRENT_VARIABLES.join(","),
-      daily: DAILY_VARIABLES.join(","),
       timezone: "auto",
       forecast_days: 5
     });
