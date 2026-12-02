@@ -171,6 +171,10 @@ WEB_DEPLOYMENT_GUIDE.md  hosting instructions
 
 ---
 
+## 🏁 Hack2skill submission
+
+See [`SUBMISSION.md`](SUBMISSION.md) for ready-to-paste answers, the deployed link, repo-size proof and the demo-video requirement. Verification scripts live in [`tests/`](tests/README.md).
+
 ## 📄 Documentation
 
 Start with [`docs/README.md`](docs/README.md). Key documents: `ARCHITECTURE.md` (Mermaid diagrams), `AQI_METHODOLOGY.md`, `API_DOCUMENTATION.md`, `ENGINE_SPECIFICATION.md`, `SECURITY_AND_THREAT_MODEL.md`, `TEST_CASES.md`, `USER_GUIDE.md`, and the three files under `docs/COMPETITION_SUBMISSION/`.

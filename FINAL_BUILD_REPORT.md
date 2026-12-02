@@ -18,10 +18,10 @@ All three deliverables exist. Both Android variants assemble successfully, the r
 | `02_ANDROID_APP/` | Native Kotlin/XML/MVVM app, 73 Kotlin sources, 19 XML layouts, 41 passing unit tests, two APKs |
 | `03_WEB_VERSION/` | 26 files, static, build-free, PWA-ready, 66/66 headless checks passing |
 | `AERONEX_WEB_INFINITYFREE.zip` | 0.19 MB — web site at ZIP root, extract into `htdocs/` |
-| `AERONEX_GIT_READY.zip` | 0.25 MB — web site at repo root, `docs/`, `.nojekyll`, reports |
+| `AERONEX_GIT_READY.zip` | 0.26 MB — web site at repo root, `docs/`, `.nojekyll`, reports |
 | This report | Actual commands, results, hashes, limitations, deployment steps, remaining work |
 
-Both archives are far below the 9 MB limit and contain no APKs, build folders or secrets. Regenerate them with the packaging script after any web/doc edit.
+Both archives are far below the 9 MB limit and contain no APKs, build folders or secrets. Regenerate them with the packaging script after any web/doc edit. The git-ready archive also contains `SUBMISSION.md` (ready-to-paste Challenge 6 answers and the demo-video checklist) and `tests/` (the two verification scripts).
 
 ---
 

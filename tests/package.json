@@ -1,0 +1,14 @@
+{
+  "name": "aeronex-web-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Headless verification for the AERONEX static web client",
+  "scripts": {
+    "check": "for f in ../assets/js/*.js ../sw.js; do node --check \"$f\" || exit 1; done",
+    "test": "node harness.js",
+    "test:live": "node live-check.js"
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.12"
+  }
+}

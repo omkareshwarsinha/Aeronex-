@@ -91,6 +91,8 @@ Hashes and sizes are in `FINAL_BUILD_REPORT.md`.
 
 ## 3. Web harness (66 assertions, all passing)
 
+The two verification scripts are included in the public GitHub repository under `tests/` (`harness.js`, `live-check.js`, `README.md`, `package.json`). They use relative paths and mock timestamps derived from the current clock, so they remain runnable on any date; `npm test` and `npm run test:live` are available after `npm install` in that folder.
+
 Because no desktop browser or Android device was attached, the web client was exercised headlessly with **linkedom** as the DOM, a mocked `fetch` returning realistic Open-Meteo payloads, and stubs for canvas, dialogs, storage, timers and speech. The harness lives at `$TMP/opencode/aeronex-test/harness.js` and is not shipped in the deliverable.
 
 | Group | Cases verified |
